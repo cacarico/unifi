@@ -100,7 +100,7 @@ func TestGetAllIntegrationDeviceStatsSetsDeviceID(t *testing.T) {
 		case r.URL.Path == unifi.APIIntegrationInfoPath:
 			_, _ = w.Write([]byte(`{"applicationVersion":"11.1.65"}`))
 		case strings.HasSuffix(r.URL.Path, "/devices"):
-			_, _ = w.Write([]byte(`{"offset":0,"limit":200,"count":2,"totalCount":2,"data":[{"id":"dev-a","name":"Gateway","model":"UCG Ultra","macAddress":"aa:bb:cc:00:00:01"},{"id":"dev-b"}]}`))
+			_, _ = w.Write([]byte(`{"offset":0,"limit":200,"count":2,"totalCount":2,"data":[{"id":"dev-a","name":"Gateway","model":"UCG Ultra","macAddress":"aa:bb:cc:00:00:01","state":"ONLINE"},{"id":"dev-b","state":"OFFLINE"}]}`))
 		default:
 			_, _ = w.Write([]byte(`{"uptimeSec":10,"uplink":{"txRateBps":1,"rxRateBps":2},"interfaces":{}}`))
 		}
@@ -121,6 +121,8 @@ func TestGetAllIntegrationDeviceStatsSetsDeviceID(t *testing.T) {
 	assert.Equal(t, "Gateway", stats[0].Name)
 	assert.Equal(t, "UCG Ultra", stats[0].Model)
 	assert.Equal(t, "aa:bb:cc:00:00:01", stats[0].MAC)
+	assert.Equal(t, unifi.IntegrationDeviceStateOnline, stats[0].State)
+	assert.Equal(t, "OFFLINE", stats[1].State)
 	assert.Equal(t, "Default", stats[0].SiteName)
 	assert.Equal(t, srv.URL, stats[0].SourceName)
 	assert.Empty(t, stats[1].Name)

@@ -364,9 +364,13 @@ type IntegrationDeviceStats struct {
 	Name       string `json:"-"`
 	Model      string `json:"-"`
 	MAC        string `json:"-"`
+	State      string `json:"-"` // as the device list reports it, e.g. IntegrationDeviceStateOnline
 	SiteName   string `json:"-"`
 	SourceName string `json:"-"`
 }
+
+// IntegrationDeviceStateOnline is the State of a device the controller is connected to.
+const IntegrationDeviceStateOnline = "ONLINE"
 
 // WifiBroadcastSecurityConfiguration holds security settings for a WiFi broadcast.
 type WifiBroadcastSecurityConfiguration struct {

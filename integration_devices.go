@@ -111,6 +111,7 @@ func (u *Unifi) GetAllIntegrationDeviceStats(site *IntegrationSite) ([]*Integrat
 		Name  string `json:"name"`
 		Model string `json:"model"`
 		MAC   string `json:"macAddress"`
+		State string `json:"state"`
 	}
 
 	devPath := fmt.Sprintf(APIIntegrationDevicesPath, site.ID)
@@ -144,6 +145,7 @@ func (u *Unifi) GetAllIntegrationDeviceStats(site *IntegrationSite) ([]*Integrat
 		stats.Name = dev.Name
 		stats.Model = dev.Model
 		stats.MAC = dev.MAC
+		stats.State = dev.State
 		stats.SiteName = site.Name
 		stats.SourceName = u.URL
 
